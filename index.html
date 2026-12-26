@@ -44,7 +44,9 @@ img,video,svg,canvas{display:block;max-width:100%}
 
 /* the pinned opening */
 .stage{position:relative}
-.pin{position:sticky;top:0;height:100svh;overflow:hidden;overflow:clip}
+/* as tall as a phone's screen with its address bar hidden; --bar is what the bar covers now */
+.stage{--bar0:calc(100lvh - 100svh);--bar:calc(100lvh - 100dvh)}
+.pin{position:sticky;top:0;height:100lvh;overflow:hidden;overflow:clip}
 .pin{isolation:isolate}
 .bg{position:absolute;inset:0;z-index:-1;overflow:hidden;background:#2a0516}
 .bg img,.bg video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
@@ -55,13 +57,13 @@ img,video,svg,canvas{display:block;max-width:100%}
 .still .bg,html:not([class]) .bg{bottom:auto;height:100svh}
 .pin>canvas,.fly>canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .who,.story{position:absolute;inset:0;padding:0 var(--gut) max(5svh,28px);display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;pointer-events:none}
-.who{z-index:2}.who>*{pointer-events:auto}
+.who{z-index:2;bottom:var(--bar0)}.who>*{pointer-events:auto}
 .who h1{font-family:var(--show);font-size:min(15.6vw,29svh);font-weight:500;line-height:.92;letter-spacing:-.03em;margin-left:-.01em;padding-bottom:.17em}
 .who h1 span{display:block}
 /* on the video: the next thing about her, uncovered by the opening frame */
-.story{z-index:2}.story h2{font-size:min(6vw,12svh);font-weight:500;line-height:1.02;letter-spacing:-.025em;margin-bottom:.34em}
+.story{z-index:2;bottom:var(--bar)}.story h2{font-size:min(6vw,12svh);font-weight:500;line-height:1.02;letter-spacing:-.025em;margin-bottom:.34em}
 .story p{text-wrap:pretty;font-size:clamp(17px,1.35vw,21px);line-height:1.45;max-width:39ch}.story .ask{margin-top:.75em;color:var(--saff);font-weight:600}
-.js .story{visibility:hidden}.js .ask,.js .cue:not(.hint){opacity:0}
+.js .story{visibility:hidden}.js .cue:not(.hint){opacity:0}
 .id{margin-bottom:12px;color:var(--rose)}
 .ipa{font:21px/1.3 var(--ipa);white-space:nowrap}
 .who p.lede{font-size:clamp(17px,1.35vw,21px);line-height:1.45;max-width:35ch}
@@ -70,9 +72,9 @@ img,video,svg,canvas{display:block;max-width:100%}
 .js .w{will-change:transform}
 .w.nuc{font-weight:800}
 .say br{display:none}
-.cap{position:absolute;left:var(--gut);right:var(--gut);bottom:6svh;text-align:center;font-size:clamp(17px,1.4vw,21px);line-height:1.45}.cap span{display:block;max-width:56ch;margin:auto;text-wrap:balance}
+.cap{position:absolute;left:var(--gut);right:var(--gut);bottom:calc(6svh + var(--bar));text-align:center;font-size:clamp(17px,1.4vw,21px);line-height:1.45}.cap span{display:block;max-width:56ch;margin:auto;text-wrap:balance}
 .js .cap{opacity:0}
-.cue{text-align:right;line-height:1.35;position:absolute;right:var(--gut);bottom:max(5svh,28px);font-size:15.5px}
+.cue{text-align:right;line-height:1.35;position:absolute;right:var(--gut);bottom:calc(max(5svh,28px) + var(--bar));font-size:15.5px}
 .still .stage,html:not([class]) .stage{height:auto}.still .pin,html:not([class]) .pin{position:relative;height:200svh}.still .who,html:not([class]) .who{bottom:200svh}.still .story,html:not([class]) .story{inset:100svh 0}.still .say,html:not([class]) .say{top:248svh}.still .cue{display:none}
 
 /* headings whose words arrive on strings */
@@ -109,7 +111,7 @@ img,video,svg,canvas{display:block;max-width:100%}
 .fine{margin-top:44px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px 60px;font-size:15.5px;line-height:1.5}.fine p{max-width:62ch}
 
 /* first screen: the portrait in the vowel space of Persian. The same frame then opens onto the video */
-#top{height:585svh}
+#top{height:430svh}
 #top .pin{--cw:min(41vw,(100svh - 116px)*.94);--cx:calc(100% - var(--gut) - var(--cw));--cy:calc(50svh + 6px - .55*var(--cw))}
 .cover,.sheet{position:absolute;inset:0;z-index:2}.cover{background:linear-gradient(100deg,#d0637a,#9c3355 34%,#5f1534 74%,#4a0e29);will-change:opacity}
 .sheet{z-index:3;background:var(--wine);clip-path:polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,calc(var(--cx) + .08*var(--cw)) calc(var(--cy) + .3*var(--cw)),calc(var(--cx) + .92*var(--cw)) calc(var(--cy) + .3*var(--cw)),calc(var(--cx) + .92*var(--cw)) calc(var(--cy) + 1.04*var(--cw)),calc(var(--cx) + .264*var(--cw)) calc(var(--cy) + 1.04*var(--cw)),calc(var(--cx) + .08*var(--cw)) calc(var(--cy) + .3*var(--cw)))}
@@ -145,7 +147,7 @@ img,video,svg,canvas{display:block;max-width:100%}
 
 /* the talk: a string opens onto the video, and the words settle on top of it */
 .talk{height:320svh}.wrap,.after{position:relative}
-.rail{position:absolute;inset:0}.rail>.hold{position:sticky;inset:0 auto auto 0;z-index:0;height:100svh}
+.rail{position:absolute;inset:0}.rail>.hold{position:sticky;inset:0 auto auto 0;z-index:0;height:100lvh}
 .js .hold{clip-path:inset(0 50% 0 50%)}
 .hold::after{background:linear-gradient(90deg,#2a0516e6,#2a0516a6 32%,#2a051626 46%,#2a051626 58%,#2a0516b8 70%,#2a0516e0)}
 .after{background:linear-gradient(#2a051600,#2a0516d9 34%)}
@@ -228,7 +230,7 @@ footer{position:relative;padding-block:clamp(60px,8vw,110px) 34px;font-size:15.5
 .nav .side{width:100%;gap:22px}.nav nav{flex:1}
 .cup{padding:0;width:44px;justify-content:center}.cup span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .claim{inset-block:57svh auto;font-size:min(7.9vw,5.2svh);line-height:2}.claim .d{display:none}
-.ex{left:var(--gut);right:auto;inset-block:auto max(3svh,18px);width:auto}.mina{font-size:min(7.4vw,4.8svh);line-height:1.5}.gloss{font-size:16.5px}
+.ex{left:var(--gut);right:auto;inset-block:auto calc(max(3svh,18px) + var(--bar0));width:auto}.mina{font-size:min(7.4vw,4.8svh);line-height:1.5}.gloss{font-size:16.5px}
 .after .in,.roles .in{grid-template-columns:minmax(0,1fr)}
 .say{font-size:min(9.3vw,6.4svh);line-height:4.5;top:23%;text-align:left;padding-left:var(--gut)}.say br{display:inline}
 .still .say,html:not([class]) .say{top:220svh}
@@ -506,7 +508,7 @@ hero.extra=(c,p,T)=>{
   }
   /* strings pass behind her and thin out behind the small text */
   if(!still){const m=1-span(p,.02,.17),H=hero.H,k=ease(span(hero.e,.45,.85));
-    if(k<1)for(const q of door.near)veil(c,...q,1-k);if(k*m>0)for(const q of door.far)veil(c,...q,k*m);
+    if(k<1)for(const q of door.near)veil(c,...q,1-k);if(k*m>0)for(const[x,y,a,b]of door.far)veil(c,x,y+door.dy,a,b,k*m);
     const u=(1-span(p,.12,.36))*ease(span(hero.e,.35,.8));if(u>0)T?veil(c,W*.5,H*.44,W*.21,H*.28,u):veil(c,W*.665,H*.52,W*.1,H*.46,u)}
   if(!still)door.fill(c);
   const g=still?1:ease(span(p,.72,.9));if(g<=0)return;
@@ -533,19 +535,19 @@ const DOOR={wide:[[.08,.17],[.3,.135],[.635,.12],[.515,.225],[.885,.2],[.455,.85
 const door={el:$('.vowels'),p:0,t:0,last:0,near:[],far:[],first:true,
 measure(){
   const f=this.el,b=f.parentNode,W=this.W=b.clientWidth,H=this.H=b.clientHeight,T=this.T=tall(),u=this.u=f.offsetWidth/500,y=this.y=f.offsetTop;this.x=f.offsetLeft;
-  hero.lead=innerHeight*1.85;this.top=b.parentNode.getBoundingClientRect().top+scrollY;this.was=-1;
+  hero.lead=hero.len*.38;this.top=b.parentNode.getBoundingClientRect().top+scrollY;this.was=-1;
   const up=Math.max(112,y+60*u-34),cap=$('figcaption',f),lo=(y+520*u+(cap.offsetHeight?cap.offsetHeight+11:0)+$('.who h1').offsetTop)/2+8;
   const at=T?[[.13,up-20],[.86,up-24],[.24,up+12],[.8,up+14],[.12,lo],[.46,lo+4],[.79,lo+3]]:(innerHeight<=560?DOOR.low:DOOR.wide).map(([a,b])=>[a,b*H]);
   hero.ws.forEach((w,i)=>{w.dx=at[i][0]*W;w.dy=at[i][1]});
   /* strings thin out behind small text; on phones the lower words stay clear of the story */
-  const box=(e,x=0,y=0,k=.64)=>e.offsetWidth?[[x+e.offsetLeft+e.offsetWidth/2,y+e.offsetTop+e.offsetHeight/2,e.offsetWidth*k,e.offsetHeight*(e.offsetHeight>60?.8:1.15)]]:[],st=$('.story'),h=$('h2',st).offsetTop;
+  const box=(e,x=0,y=0,k=.64)=>e.offsetWidth?[[x+e.offsetLeft+e.offsetWidth/2,y+e.offsetTop+e.offsetHeight/2,e.offsetWidth*k,e.offsetHeight*(e.offsetHeight>60?.8:1.15)]]:[],st=$('.story'),h=$('h2',st).offsetTop;this.sh=st.offsetHeight;this.dy=0;
   this.near=[...box($('.lede')),...box($('.id')),...box($('.hint')),...box(cap,this.x,y,.6)];this.far=[...$$('p',st).flatMap(e=>box(e)),...box($('.cue:not(.hint)'))];
   if(T)hero.ws.forEach((w,i)=>{if(i===6)w.sy=Math.min(w.sy,h+24);else if(i>3)w.sy=Math.min(w.sy,h-26)});else{const e=$('p',st),w=hero.ws[5];w.sx=Math.max(w.sx,e.offsetLeft+e.offsetWidth+w.em*w.sc*.6+22)}
 },
 frame(dt){const q=clamp((scrollY-this.top)/hero.lead),a=this.p;if(this.first){this.p=q;this.first=false}this.p+=(q-this.p)*(1-Math.exp(-dt/80));if(Math.abs(q-this.p)<.0006)this.p=q;if(this.p===this.was)return false;this.draw(this.was=this.p,Math.abs(this.p-a));return true},
 draw(p,v){
-  const{el:f,W,H,x,y,u,T}=this,t=span(p,0,.55),L=ease(span(t,.06,1)),R=ease(span(t,0,.8)),B=ease(span(t,0,.86)),shut=t<=0,open=t>=1,m=6;
-  this.last=ease(span(p,.6,.74));$('.ask').style.opacity=this.last;$('.hint').style.opacity=1-span(t,0,.2);
+  const{el:f,W,H,x,y,u,T}=this,t=span(p,0,.8),L=ease(span(t,.06,1)),R=ease(span(t,0,.8)),B=ease(span(t,0,.86)),shut=t<=0,open=t>=1,m=6;
+  this.last=ease(span(p,.74,.94));$('.hint').style.opacity=1-span(t,0,.2);
   if(this.t>=1&&open){hero.hot=true;return}
   hero.e=t;hero.kickd=(hero.kickd||0)+v*110;hero.hot=true;for(const w of hero.ws){const e=ease(span(t,.03*w.i,.7+.04*w.i));w.cx=mix(w.dx,w.sx,e);w.cy=mix(w.dy,w.sy,e)}
   const[tl,bl,br,tr]=[[40,150,-m,-m,L],[132,520,-m,H+m,Math.max(L,B)],[460,520,W+m,H+m,Math.max(R,B)],[460,150,W+m,-m,R]].map(([a,b,c,d,e])=>[mix(x+a*u,c,e),mix(y+b*u,d,e)]);
@@ -568,6 +570,7 @@ ink(c){const{t,g,u}=this;if(still||!(t>0&&t<1))return;const[tl,bl,br,tr]=g,mid=(
   for(const v of[tl,mid(tl,bl),bl,tr,mid(tr,br),br]){c.beginPath();c.arc(...v,7*u,0,7);c.fill()}c.globalAlpha=1},
 fill(c){const{t,W,H}=this;if(!(t>0&&t<1))return;c.globalCompositeOperation='destination-over';c.fillStyle='#3a081e';c.beginPath();c.rect(0,0,W,H);this.line(c);c.closePath();c.fill('evenodd');c.globalCompositeOperation='source-over'}
 };
+still||addEventListener('resize',()=>{const d=$('.story').offsetHeight-door.sh;if(d!==door.dy){door.dy=d;door.was=-1;kick()}},{passive:true});
 hero.pre=dt=>{if(still)return false;if(hero.first)door.first=true;return door.frame(dt)};
 
 /* Static pitch tracks under example words, and the lion demo */
