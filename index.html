@@ -43,7 +43,7 @@ img,video,svg,canvas{display:block;max-width:100%}
 .nav nav{display:flex;gap:clamp(14px,2.4vw,34px)}.nav nav a{text-decoration:none;font-weight:500;font-size:15.5px;padding:12px 0}.nav nav a:hover{text-decoration:underline;text-decoration-thickness:2px}
 
 /* the pinned opening */
-.stage{position:relative;height:400svh}
+.stage{position:relative}
 .pin{position:sticky;top:0;height:100svh;overflow:hidden;overflow:clip}
 .pin{isolation:isolate}
 .bg{position:absolute;inset:0;z-index:-1;overflow:hidden;background:#2a0516}
@@ -54,10 +54,14 @@ img,video,svg,canvas{display:block;max-width:100%}
 .dim{background:#2a0516;opacity:0}
 .still .bg,html:not([class]) .bg{bottom:auto;height:100svh}
 .pin>canvas,.fly>canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.who{position:absolute;inset:0;padding:0 var(--gut) max(5svh,28px);display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;pointer-events:none}
-.who>*{pointer-events:auto}
-.who h1{font-size:min(15.6vw,29svh);font-weight:500;line-height:.92;letter-spacing:-.03em;margin-left:-.01em;padding-bottom:.17em}
+.who,.story{position:absolute;inset:0;padding:0 var(--gut) max(5svh,28px);display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;pointer-events:none}
+.who{z-index:2}.who>*{pointer-events:auto}
+.who h1{font-family:var(--show);font-size:min(15.6vw,29svh);font-weight:500;line-height:.92;letter-spacing:-.03em;margin-left:-.01em;padding-bottom:.17em}
 .who h1 span{display:block}
+/* on the video: the next thing about her, uncovered by the opening frame */
+.story{z-index:2}.story h2{font-size:min(6vw,12svh);font-weight:500;line-height:1.02;letter-spacing:-.025em;margin-bottom:.34em}
+.story p{text-wrap:pretty;font-size:clamp(17px,1.35vw,21px);line-height:1.45;max-width:39ch}.story .ask{margin-top:.75em;color:var(--saff);font-weight:600}
+.js .story{visibility:hidden}.js .ask,.js .cue:not(.hint){opacity:0}
 .id{margin-bottom:12px;color:var(--rose)}
 .ipa{font:21px/1.3 var(--ipa);white-space:nowrap}
 .who p.lede{font-size:clamp(17px,1.35vw,21px);line-height:1.45;max-width:35ch}
@@ -69,7 +73,7 @@ img,video,svg,canvas{display:block;max-width:100%}
 .cap{position:absolute;left:var(--gut);right:var(--gut);bottom:6svh;text-align:center;font-size:clamp(17px,1.4vw,21px);line-height:1.45}.cap span{display:block;max-width:56ch;margin:auto;text-wrap:balance}
 .js .cap{opacity:0}
 .cue{text-align:right;line-height:1.35;position:absolute;right:var(--gut);bottom:max(5svh,28px);font-size:15.5px}
-.still .stage,html:not([class]) .stage{height:auto}.still .pin,html:not([class]) .pin{position:relative;height:200svh}.still .who,html:not([class]) .who{bottom:100svh}.still .say{top:148svh}.still .cue{display:none}
+.still .stage,html:not([class]) .stage{height:auto}.still .pin,html:not([class]) .pin{position:relative;height:200svh}.still .who,html:not([class]) .who{bottom:200svh}.still .story,html:not([class]) .story{inset:100svh 0}.still .say,html:not([class]) .say{top:248svh}.still .cue{display:none}
 
 /* headings whose words arrive on strings */
 .fly{position:relative;overflow-x:clip;padding:clamp(80px,13vw,170px) var(--gut) clamp(66px,9vw,120px)}
@@ -104,15 +108,23 @@ img,video,svg,canvas{display:block;max-width:100%}
 .note{font-size:15px;line-height:1.5;margin-top:12px;max-width:66ch}
 .fine{margin-top:44px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px 60px;font-size:15.5px;line-height:1.5}.fine p{max-width:62ch}
 
-/* the portrait sits in the vowel space of Persian */
-.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,min(37vw,520px));gap:4vw;align-items:center;padding-block:clamp(60px,7vw,110px) clamp(30px,4vw,60px)}
-.duo h2{width:100%;margin-inline:max(0px,calc((100vw - 2*var(--gut) - 1320px)/2)) 0}
-.vowels{position:relative;z-index:1}.quad{position:relative;aspect-ratio:500/540}.quad>*{position:absolute;inset:0;width:100%;height:100%}
-.cut{clip-path:polygon(0 0,100% 0,100% 27.8%,92% 27.8%,92% 96.3%,26.4% 96.3%,8% 27.8%,0 27.8%)}
-.cut img{position:absolute;left:9%;bottom:2%;width:83%;height:auto}
-.vowels .v text{font:500 27px var(--ipa);fill:var(--wine)}
-.vowels figcaption{text-wrap:balance;font-size:15.5px;margin:14px 0 0 8%}
-.js .cut img{transform:translateY(16%);opacity:0;transition:transform 1.1s cubic-bezier(.2,.8,.2,1),opacity .6s}.js .seen .cut img{transform:none;opacity:1}
+/* first screen: the portrait in the vowel space of Persian. The same frame then opens onto the video */
+#top{height:585svh}
+#top .pin{--cw:min(41vw,(100svh - 116px)*.94);--cx:calc(100% - var(--gut) - var(--cw));--cy:calc(50svh + 6px - .55*var(--cw))}
+.cover,.sheet{position:absolute;inset:0;z-index:2}.cover{background:linear-gradient(100deg,#d0637a,#9c3355 34%,#5f1534 74%,#4a0e29);will-change:opacity}
+.sheet{z-index:3;background:var(--wine);clip-path:polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,calc(var(--cx) + .08*var(--cw)) calc(var(--cy) + .3*var(--cw)),calc(var(--cx) + .92*var(--cw)) calc(var(--cy) + .3*var(--cw)),calc(var(--cx) + .92*var(--cw)) calc(var(--cy) + 1.04*var(--cw)),calc(var(--cx) + .264*var(--cw)) calc(var(--cy) + 1.04*var(--cw)),calc(var(--cx) + .08*var(--cw)) calc(var(--cy) + .3*var(--cw)))}
+.js .cut picture{will-change:transform,opacity}
+.vowels{z-index:1;position:absolute;left:var(--cx);top:var(--cy);width:var(--cw);aspect-ratio:500/540;pointer-events:none}
+.vowels svg,.cut{position:absolute;inset:0;width:100%;height:100%;overflow:visible;max-width:none}
+.cut{clip-path:polygon(0 -20%,100% -20%,100% 27.8%,92% 27.8%,92% 96.3%,26.4% 96.3%,8% 27.8%,0 27.8%)}
+.cut picture{position:absolute;inset:0}.cut img{position:absolute;left:9%;bottom:2%;width:83%;height:auto}
+.vowels path{fill:none;stroke:var(--rose);stroke-width:2.2}.vowels circle{fill:var(--saff)}
+.vowels.go path,.vowels.go circle{visibility:hidden}.vowels text{font:500 27px var(--ipa);fill:var(--blush)}
+.vowels figcaption{position:absolute;left:26.4%;right:0;top:calc(96.3% + 14px);font-size:15.5px;line-height:1.35;text-wrap:balance}
+.js .cut img{animation:rise 1.1s cubic-bezier(.2,.8,.2,1) backwards}@keyframes rise{from{transform:translateY(26%)}}
+.js .vowels path{animation:draw 1.2s cubic-bezier(.4,0,.2,1) backwards}@keyframes draw{from{stroke-dasharray:1;stroke-dashoffset:1}to{stroke-dasharray:1;stroke-dashoffset:0}}
+.still #top .bg,html:not([class]) #top .bg{top:100svh}.still .cover,.still .sheet,html:not([class]) .cover,html:not([class]) .sheet{display:none}.still #top .pin,html:not([class]) #top .pin{height:300svh}
+.still .vowels::before,html:not([class]) .vowels::before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,#d0637a,#9c3355 34%,#5f1534 74%,#4a0e29);clip-path:polygon(8% 27.8%,92% 27.8%,92% 96.3%,26.4% 96.3%)}
 
 /* research */
 .proj{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:26px clamp(30px,5vw,90px);align-items:center;padding-block:clamp(40px,5vw,72px)}
@@ -206,8 +218,10 @@ footer{position:relative;padding-block:clamp(60px,8vw,110px) 34px;font-size:15.5
 .bg::after{background:linear-gradient(#2a0516b8,#2a051600 17%),linear-gradient(0deg,#2a0516f2,#2a0516cc 27%,#2a051600 58%)}
 .hold::after{background:linear-gradient(0deg,#2a0516ed,#2a0516c4 36%,#2a051640 60%,#2a051640)}
 .mail{font-size:min(7vw,52px)}.face{position:static;display:block;width:min(88vw,460px);margin:44px auto 0}.hi footer{padding-top:22px}
-.who{padding-bottom:max(3.5svh,22px)}
+.who,.story{padding-bottom:max(3.5svh,22px)}.story h2{font-size:min(11.4vw,6.2svh);line-height:1.04}
 .who h1{font-size:min(15.7vw,13svh);line-height:1.05;white-space:nowrap;padding-bottom:.12em}.who h1 span{display:inline}
+#top .pin{--low:calc(max(3.5svh,22px) + 1.17*min(15.7vw,13svh) + 116px);--cw:min(92vw,(100svh - 104px - var(--low))*.98,600px);--cx:calc(50% - .5*var(--cw));--cy:calc((100svh - var(--low) + 28px)/2 - .57*var(--cw))}
+.vowels figcaption{left:0;text-align:center;top:calc(96.3% + 11px);font-size:15px}
 .id{margin-bottom:8px}.ipa{font-size:18px}
 .who p.lede{max-width:34ch}
 .cue{display:none}
@@ -217,14 +231,16 @@ footer{position:relative;padding-block:clamp(60px,8vw,110px) 34px;font-size:15.5
 .ex{left:var(--gut);right:auto;inset-block:auto max(3svh,18px);width:auto}.mina{font-size:min(7.4vw,4.8svh);line-height:1.5}.gloss{font-size:16.5px}
 .after .in,.roles .in{grid-template-columns:minmax(0,1fr)}
 .say{font-size:min(9.3vw,6.4svh);line-height:4.5;top:23%;text-align:left;padding-left:var(--gut)}.say br{display:inline}
-.still .say{top:120svh}
+.still .say,html:not([class]) .say{top:220svh}
 #top .bg img,#top .bg video{object-position:87% 30%}
-.split,.verdict,.fine,.proj,.duo{grid-template-columns:minmax(0,1fr)}.vowels{width:min(100%,480px);margin-inline:auto}
+.split,.verdict,.fine,.proj{grid-template-columns:minmax(0,1fr)}
 .proj:nth-of-type(even)>figure{order:0}.fig .track{font-size:min(5vw,38px)}
 #lion{font-size:min(7.7vw,62px);line-height:4.3;padding:.1em 0 1.5em;text-align:left}#lion br{display:inline}
 #lion .t{line-height:1}#lion button.t{line-height:1}
 .verdict h3{min-height:0}
 }
+@media (max-height:819px){.hint{display:none}}
+@media (max-aspect-ratio:1/1) and (max-height:700px){.vowels figcaption{display:none}}
 @media (max-aspect-ratio:7/10){#top .bg img,#top .bg video{object-position:50% 30%}}
 @media (max-width:560px){
 body{font-size:16.5px}
@@ -235,7 +251,7 @@ dialog{margin:auto auto 12px}dialog .cols{grid-template-columns:minmax(0,1fr)}di
 .fig .track{font-size:5vw}
 .btn{padding:13px 20px}
 }
-@media (max-height:560px) and (min-aspect-ratio:1/1){.id,.cue{display:none}.say{line-height:1}.who h1{font-size:27svh}.who p.lede{font-size:15px}.cap{font-size:15px;bottom:3svh}.say{top:44%}}
+@media (max-height:560px) and (min-aspect-ratio:1/1){.id,.cue{display:none}.say{line-height:1}.who h1{font-size:27svh}.vowels figcaption{display:none}#top .pin{--cw:min(41vw,(100svh - 70px)*.98)}.who p.lede{font-size:15px}.story p{font-size:15px;line-height:1.38}.cap{font-size:15px;bottom:3svh}.say{top:44%}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -246,15 +262,20 @@ dialog{margin:auto auto 12px}dialog .cols{grid-template-columns:minmax(0,1fr)}di
 <main>
 <section class="stage" id="top" data-from="#ff8fa3" data-to="#ffb43f">
 <div class="pin">
-<div class="bg" data-loop="hero"><picture><source media="(max-aspect-ratio:7/10)" type="image/avif" srcset="/media/hero-t.avif"><source media="(max-aspect-ratio:7/10)" srcset="/media/hero-t.jpg"><source type="image/avif" srcset="/media/hero-w.avif"><img src="/media/hero-w.jpg" width="1200" height="750" alt="Ailar Amany in a black blazer, speaking to a classroom" fetchpriority="high"></picture><div class="dim"></div></div>
+<div class="bg" data-loop="hero"><picture><source media="(max-aspect-ratio:7/10)" type="image/avif" srcset="/media/hero-t.avif"><source media="(max-aspect-ratio:7/10)" srcset="/media/hero-t.jpg"><source type="image/avif" srcset="/media/hero-w.avif"><img src="/media/hero-w.jpg" width="1200" height="750" alt="Ailar Amany in a black blazer, speaking to a classroom" fetchpriority="low"></picture><div class="dim"></div><div class="cover"></div><div class="sheet"></div></div>
 <div class="who">
 <h1><span>Ailar</span> <span>Amany</span></h1>
 <p class="ipa id"><span class="ipa" aria-label="Pronunciation in the International Phonetic Alphabet">[ʔajˈlɒːɾ ʔæmɒːˈniː]</span></p>
 <p class="lede">I’m a linguist. I study how the melody of speech reveals the structure of a sentence, mostly in Persian.</p>
 </div>
+<div class="story"><h2>Now at<br><span class="nb">UW–Milwaukee</span></h2>
+<p>I’m finishing my M.A. in linguistics and teaching The Diversity of Human Language as instructor of record. My experiments test how one prominent word can change what Persian listeners understand.</p>
+<p class="ask">My research keeps coming back to one question.</p></div>
+<p class="cue hint">More about me ↓</p>
 <p class="cue">Scroll to finish<br>the sentence ↓</p>
 <h2 class="say"><span class="w" data-h=".12">How</span> <span class="w" data-h=".62" data-tone="H*">much</span> <span class="w">of</span> <span class="w" data-h=".55" data-at=".3" data-tone="H*">syntax</span><br> <span class="w" data-h=".08">can</span> <span class="w">be</span> <span class="w nuc" data-h="1.15" data-at=".36" data-tone="H*">heard?</span></h2>
 <p class="cap"><span>The syntax is drawn above and the melody below. My research asks how one shows up in the other.</span></p>
+<figure class="vowels"><div class="cut"><picture><source type="image/avif" srcset="/img/pop-560.avif 560w,/img/pop-860.avif 860w" sizes="(max-width:600px) 76vw, (max-aspect-ratio:1/1) 52vw, 34vw"><img src="/img/pop-560.webp" srcset="/img/pop-560.webp 560w,/img/pop-860.webp 860w" sizes="(max-width:600px) 76vw, (max-aspect-ratio:1/1) 52vw, 34vw" width="1122" height="1402" alt="Portrait of Ailar Amany, smiling, in a black blazer and white top" fetchpriority="high"></picture></div><svg viewBox="0 0 500 540" aria-hidden="true"><path d="M40 150L132 520L460 520L460 150" pathLength="1"/><circle cx="40" cy="150" r="7"/><circle cx="86" cy="335" r="7"/><circle cx="132" cy="520" r="7"/><circle cx="460" cy="150" r="7"/><circle cx="460" cy="335" r="7"/><circle cx="460" cy="520" r="7"/><g text-anchor="middle"><text x="14" y="160">i</text><text x="60" y="345">e</text><text x="104" y="530">æ</text><text x="485" y="160">u</text><text x="485" y="345">o</text><text x="485" y="530">ɒ</text></g></svg><figcaption>The six vowels of Persian, by where the tongue goes</figcaption></figure>
 </div>
 </section>
 
@@ -272,7 +293,7 @@ dialog{margin:auto auto 12px}dialog .cols{grid-template-columns:minmax(0,1fr)}di
 </section>
 
 <section class="on-blush" id="research">
-<div class="fly duo" data-from="#ff8fa3" data-to="#d3174a"><h2><span class="w">What</span> <span class="w" data-h=".15">I’m</span> <span class="w" data-h=".7">listening</span> <span class="w nuc" data-h="1">for</span></h2><figure class="vowels"><div class="quad"><svg viewBox="0 0 500 540" aria-hidden="true"><path d="M40 150H460V520H132Z" fill="#3a081e"/></svg><div class="cut"><picture><source type="image/avif" srcset="/img/pop-560.avif 560w,/img/pop-860.avif 860w" sizes="(max-width:600px) 84vw, (max-aspect-ratio:1/1) 56vw, 34vw"><img src="/img/pop-560.webp" srcset="/img/pop-560.webp 560w,/img/pop-860.webp 860w" sizes="(max-width:600px) 84vw, (max-aspect-ratio:1/1) 56vw, 34vw" width="1122" height="1402" alt="Portrait of Ailar Amany, smiling, in a black blazer and white top" loading="lazy"></picture></div><svg viewBox="0 0 500 540" aria-hidden="true"><g fill="none" stroke="#d3174a" stroke-width="3"><path d="M40 150L132 520H460V150"/></g><g fill="#d3174a"><circle cx="40" cy="150" r="7"/><circle cx="86" cy="335" r="7"/><circle cx="132" cy="520" r="7"/><circle cx="460" cy="150" r="7"/><circle cx="460" cy="335" r="7"/><circle cx="460" cy="520" r="7"/></g><g class="v" text-anchor="middle"><text x="14" y="160">i</text><text x="60" y="345">e</text><text x="104" y="530">æ</text><text x="485" y="160">u</text><text x="485" y="345">o</text><text x="485" y="530">ɒ</text></g></svg></div><figcaption>The six vowels of Persian, by where the tongue goes</figcaption></figure></div>
+<div class="fly" data-from="#ff8fa3" data-to="#d3174a"><h2><span class="w">What</span> <span class="w" data-h=".15">I’m</span> <span class="w" data-h=".7">listening</span> <span class="w nuc" data-h="1">for</span></h2></div>
 <div class="band"><div class="in">
 
 <article class="proj"><figure class="fig">
@@ -398,7 +419,7 @@ constructor(el){
   this.cv=D.createElement('canvas');this.cv.setAttribute('aria-hidden','true');this.box.prepend(this.cv);this.c=this.cv.getContext('2d');
   this.from=hex(el.dataset.from);this.to=hex(el.dataset.to);
   this.ws=$$('.w',el).map((n,i)=>({n,i,h:+(n.dataset.h||0),at:+(n.dataset.at||.5),tone:n.dataset.tone,v:0,ph:i*1.7,side:0,done:false}));
-  this.p=0;this.q=0;this.first=true;
+  this.p=0;this.q=0;this.lead=0;this.e=1;this.first=true;
 }
 measure(){
   const b=this.box,W=this.W=b.clientWidth,H=this.H=b.clientHeight,dpr=Math.min(devicePixelRatio||1,2),T=tall();
@@ -415,14 +436,14 @@ measure(){
   const n=this.ws.length,seed=this.pinned&&this.seed(T);
   for(const w of this.ws){
     const s=seed?seed[w.i]:[w.i%2?1.14:-.14,.1+.8*((w.i*.618+.21)%1),.62,(w.i%2?-1:1)*(.05+.05*(w.i%3))];
-    w.sx=s[0]*W;w.sy=seed&&T?Math.max(s[1]*H,102):s[1]*H;w.sc=s[2];w.tilt=s[3];
+    w.sx=w.cx=s[0]*W;w.sy=w.cy=seed&&T?Math.max(s[1]*H,102):s[1]*H;w.sc=s[2];w.tilt=s[3];
     w.amp=(this.pinned?(T?.026:.05):.07)*H*(w.i%2?1:-1);w.fr=1.1+.35*(w.i%3);w.th=w.i*1.1;
     [w.a,w.z]=this.when?this.when(w,T):[.34*w.i/n,.34*w.i/n+.62];
   }
 }
 size(){if(this.sized)return;this.cv.width=Math.round(this.W*this.dpr);this.cv.height=Math.round(this.H*this.dpr);this.sized=true}
 free(){this.cv.width=this.cv.height=0;this.sized=false}
-rest(w,x){const k=6.283*w.fr/this.W;return w.sy+w.amp*(Math.sin(k*x+w.th)-Math.sin(k*w.sx+w.th))+w.tilt*(x-w.sx)}
+rest(w,x){const k=6.283*w.fr/this.W;return w.cy+w.amp*(Math.sin(k*x+w.th)-Math.sin(k*w.cx+w.th))+w.tilt*(x-w.cx)}
 tune(L,x){
   const em=L.em,s=em*.42;let y=L.b+em*.78+em*.1*clamp((x-L.x0)/(L.x1-L.x0));
   for(const w of L.ws)if(w.h){const d=(x-w.l-w.w*w.at)/s;if(d*d<12)y-=em*.42*w.h*Math.exp(-d*d)}
@@ -431,15 +452,15 @@ tune(L,x){
 }
 target(){
   if(still)return 1;
-  return this.pinned?clamp((scrollY-this.top)/this.len):clamp((scrollY+innerHeight-this.top-this.H*.22)/(innerHeight*.62));
+  return this.pinned?clamp((scrollY-this.top-this.lead)/(this.len-this.lead)):clamp((scrollY+innerHeight-this.top-this.H*.22)/(innerHeight*.62));
 }
 frame(dt){
-  this.q=this.target();const was=this.p;
+  const pre=this.pre&&this.pre(dt);this.q=this.target();const was=this.p;
   if(this.first){this.p=this.q;this.first=false}
   this.p+=(this.q-this.p)*(1-Math.exp(-dt/95));if(Math.abs(this.q-this.p)<.0004)this.p=this.q;
-  const sp=Math.abs(this.p-was)*(this.pinned?260:90);let buzz=false;
+  const sp=Math.abs(this.p-was)*(this.pinned?260:90)+(this.kickd||0);if(this.kickd)this.hot=true;this.kickd=0;let buzz=false;
   for(const w of this.ws){w.v=Math.min(16,(w.v+sp*(1-ease(span(this.p,w.a,w.z))*.8)*.12)*Math.exp(-dt/520));w.ph+=dt*.034;if(w.v>.18)buzz=true;else w.v=0}
-  this.draw();return this.p!==this.q||buzz;
+  if(!this.sized||this.p!==was||buzz||this.hot)this.draw();this.hot=buzz;return pre||this.p!==this.q||buzz;
 }
 draw(){
   this.size();const{c,W,H,p}=this,T=tall();
@@ -453,7 +474,7 @@ draw(){
     const step=e>.15?Math.max(4,em*.055):coarse;c.beginPath();c.moveTo(xa,y(xa));for(let x=xa+step;x<xb;x+=step)c.lineTo(x,y(x));c.lineTo(xb,y(xb));
     c.strokeStyle=css(this.from,this.to,ease(span(e,.55,1)),mix(this.pinned?.62:.75,1,e));c.lineWidth=mix(1.5,Math.max(3,em*.03),e*e);c.stroke();
     if(!still){
-      const x=mix(w.sx,w.x,ex),yy=y(x)-mix(em*.07*w.sc,this.tune(L,w.x)-w.b,e),sl=(y(x+6)-y(x-6))/12,s=mix(w.sc,1,ease(span(p,w.a+.03,w.z)));
+      const x=mix(w.cx,w.x,ex),yy=y(x)-mix(em*.07*w.sc,this.tune(L,w.x)-w.b,e),sl=(y(x+6)-y(x-6))/12,s=mix(w.sc,1,ease(span(p,w.a+.03,w.z)));
       w.n.style.transform=e>=1?'none':`translate3d(${(x-w.x).toFixed(1)}px,${(yy-w.b+(w.b-w.oy)*(1-s)).toFixed(1)}px,0) rotate(${(Math.atan(sl)*(1-e)).toFixed(4)}rad) scale(${s.toFixed(4)})`;
     }
   }
@@ -474,17 +495,20 @@ hero.seed=T=>T?SEEDS.tall:innerHeight<=560?SEEDS.low:SEEDS.wide;hero.when=w=>[.0
 
 const veil=(c,x,y,rx,ry,m)=>{const G=c.createRadialGradient(0,0,0,0,0,1);G.addColorStop(0,`rgba(0,0,0,${m})`);G.addColorStop(.74,`rgba(0,0,0,${m*.95})`);G.addColorStop(1,'rgba(0,0,0,0)');c.save();c.globalCompositeOperation='destination-out';c.translate(x,y);c.scale(rx,ry);c.fillStyle=G;c.beginPath();c.arc(0,0,1,0,7);c.fill();c.restore()};
 /* Opening: the introduction leaves, the video dims, sentence completes, tree grows */
-{const dim=$('#top .dim'),who=$('.who'),cue=$('.cue'),cap=$('.cap'),quiet=[$('.lede',who),$('.id',who),cue];
+{const dim=$('#top .dim'),who=$('.story'),cue=$('.cue:not(.hint)'),cap=$('.cap');
 hero.extra=(c,p,T)=>{
+  door.ink(c);
   const{em,W,ws,lines}=hero,a=still?0:span(p,.02,.27);
   if(!still){
-    who.style.cssText=`opacity:${1-ease(span(p,.02,.17))};transform:translate3d(0,${-a*22}svh,0);visibility:${p>.18?'hidden':'visible'}`;
+    if(door.t>=1)who.style.cssText=`opacity:${1-ease(span(p,.02,.17))};transform:translate3d(0,${-a*22}svh,0);visibility:${p>.18?'hidden':'visible'}`;
     dim.style.opacity=(.5*ease(span(p,.1,.42))).toFixed(3);
-    cue.style.opacity=1-span(p,0,.05);cap.style.opacity=ease(span(p,.87,.95));
+    cue.style.opacity=door.last*(1-span(p,0,.05));cap.style.opacity=ease(span(p,.87,.95));
   }
   /* strings pass behind her and thin out behind the small text */
-  if(!still){const m=1-span(p,.02,.17),H=hero.H;if(m>0)for(const e of quiet)if(e.offsetWidth)veil(c,e.offsetLeft+e.offsetWidth/2,e.offsetTop+e.offsetHeight/2,e.offsetWidth*.64,e.offsetHeight*1.15,m);
-    const u=1-span(p,.12,.36);if(u>0)T?veil(c,W*.5,H*.44,W*.21,H*.28,u):veil(c,W*.665,H*.52,W*.1,H*.46,u)}
+  if(!still){const m=1-span(p,.02,.17),H=hero.H,k=ease(span(hero.e,.45,.85));
+    if(k<1)for(const q of door.near)veil(c,...q,1-k);if(k*m>0)for(const q of door.far)veil(c,...q,k*m);
+    const u=(1-span(p,.12,.36))*ease(span(hero.e,.35,.8));if(u>0)T?veil(c,W*.5,H*.44,W*.21,H*.28,u):veil(c,W*.665,H*.52,W*.1,H*.46,u)}
+  if(!still)door.fill(c);
   const g=still?1:ease(span(p,.72,.9));if(g<=0)return;
   const fs=clamp(em*.2,16,26),A=ws.slice(0,4),B=ws.slice(4),x0=w=>w.l,x1=w=>w.l+w.w;
   const tri=(G,k)=>{const l=x0(G[0]),r=x1(G[G.length-1]),y=G[0].b-em*.86,m=(l+r)/2,h=em*(T?.42:.55)*k;c.globalAlpha=k;c.beginPath();c.moveTo(l,y);c.lineTo(m,y-h);c.lineTo(r,y);c.closePath();c.stroke();return[m,y-em*(T?.42:.55)]};
@@ -502,6 +526,49 @@ hero.extra=(c,p,T)=>{
   {const L=lines[lines.length-1];c.fillText('L-L%',L.x1-(T?-em*.12:em*.02),L.b+em*.92+fs*1.45)}
   c.globalAlpha=1;
 }}
+
+/* First screen: her portrait stands in the vowel space of Persian, among the same strings.
+   Scrolling opens that frame until it is the whole screen, and it turns into the video. */
+const DOOR={wide:[[.08,.17],[.3,.135],[.635,.12],[.515,.225],[.885,.2],[.455,.85],[.535,.93]],low:[[.46,.24],[.55,.2],[.475,.42],[.53,.55],[.945,.22],[.47,.72],[.52,.9]]};
+const door={el:$('.vowels'),p:0,t:0,last:0,near:[],far:[],first:true,
+measure(){
+  const f=this.el,b=f.parentNode,W=this.W=b.clientWidth,H=this.H=b.clientHeight,T=this.T=tall(),u=this.u=f.offsetWidth/500,y=this.y=f.offsetTop;this.x=f.offsetLeft;
+  hero.lead=innerHeight*1.85;this.top=b.parentNode.getBoundingClientRect().top+scrollY;this.was=-1;
+  const up=Math.max(112,y+60*u-34),cap=$('figcaption',f),lo=(y+520*u+(cap.offsetHeight?cap.offsetHeight+11:0)+$('.who h1').offsetTop)/2+8;
+  const at=T?[[.13,up-20],[.86,up-24],[.24,up+12],[.8,up+14],[.12,lo],[.46,lo+4],[.79,lo+3]]:(innerHeight<=560?DOOR.low:DOOR.wide).map(([a,b])=>[a,b*H]);
+  hero.ws.forEach((w,i)=>{w.dx=at[i][0]*W;w.dy=at[i][1]});
+  /* strings thin out behind small text; on phones the lower words stay clear of the story */
+  const box=(e,x=0,y=0,k=.64)=>e.offsetWidth?[[x+e.offsetLeft+e.offsetWidth/2,y+e.offsetTop+e.offsetHeight/2,e.offsetWidth*k,e.offsetHeight*(e.offsetHeight>60?.8:1.15)]]:[],st=$('.story'),h=$('h2',st).offsetTop;
+  this.near=[...box($('.lede')),...box($('.id')),...box($('.hint')),...box(cap,this.x,y,.6)];this.far=[...$$('p',st).flatMap(e=>box(e)),...box($('.cue:not(.hint)'))];
+  if(T)hero.ws.forEach((w,i)=>{if(i===6)w.sy=Math.min(w.sy,h+24);else if(i>3)w.sy=Math.min(w.sy,h-26)});else{const e=$('p',st),w=hero.ws[5];w.sx=Math.max(w.sx,e.offsetLeft+e.offsetWidth+w.em*w.sc*.6+22)}
+},
+frame(dt){const q=clamp((scrollY-this.top)/hero.lead),a=this.p;if(this.first){this.p=q;this.first=false}this.p+=(q-this.p)*(1-Math.exp(-dt/80));if(Math.abs(q-this.p)<.0006)this.p=q;if(this.p===this.was)return false;this.draw(this.was=this.p,Math.abs(this.p-a));return true},
+draw(p,v){
+  const{el:f,W,H,x,y,u,T}=this,t=span(p,0,.55),L=ease(span(t,.06,1)),R=ease(span(t,0,.8)),B=ease(span(t,0,.86)),shut=t<=0,open=t>=1,m=6;
+  this.last=ease(span(p,.6,.74));$('.ask').style.opacity=this.last;$('.hint').style.opacity=1-span(t,0,.2);
+  if(this.t>=1&&open){hero.hot=true;return}
+  hero.e=t;hero.kickd=(hero.kickd||0)+v*110;hero.hot=true;for(const w of hero.ws){const e=ease(span(t,.03*w.i,.7+.04*w.i));w.cx=mix(w.dx,w.sx,e);w.cy=mix(w.dy,w.sy,e)}
+  const[tl,bl,br,tr]=[[40,150,-m,-m,L],[132,520,-m,H+m,Math.max(L,B)],[460,520,W+m,H+m,Math.max(R,B)],[460,150,W+m,-m,R]].map(([a,b,c,d,e])=>[mix(x+a*u,c,e),mix(y+b*u,d,e)]);
+  const px=a=>a.map(v=>v.map(n=>n.toFixed(1)+'px').join(' ')).join(','),o=(n,v)=>{n.style.opacity=v.toFixed(3)},cut=$('.cut');
+  this.t=t;this.g=[tl,bl,br,tr];$('.sheet').style.visibility=shut?'':'hidden';f.style.visibility=open?'hidden':'';f.classList.toggle('go',!shut);
+  o($('.cover'),1-ease(T?span(t,.3,.72):span(t,.38,.84)));
+  const bg=$('#top .bg'),run=t>.12;if(bg.run!==run){bg.run=run;bg.v&&(run?bg.v.play().catch(()=>{}):bg.v.pause())}
+  /* the frame wipes the name away and uncovers the story in the same place */
+  const who=$('.who'),st=$('.story'),all=[[0,0],[W,0],[W,H],[0,H],[0,0]];who.style.visibility=open?'hidden':'';who.style.clipPath=shut||open?'':`polygon(evenodd,${px([...all,tl,tr,br,bl,tl])})`;
+  st.style.visibility=shut?'':'visible';st.style.clipPath=shut||open?'':`polygon(${px([tl,tr,br,bl])})`;
+  if(open)return;
+  const q=([a,b])=>[a-x,b-y];cut.style.clipPath=shut?'':bl[0]<x+40*u?'none':`polygon(${px([[-W,-H],[2*W,-H],[2*W,tr[1]-y],q(tr),q(br),q(bl),q(tl),[-W,tl[1]-y]])})`;
+  const pic=cut.firstChild;pic.style.transform=shut||T?'':`translate3d(0,${((bl[1]+br[1])/2-y-520*u).toFixed(1)}px,0)`;o(pic,1-ease(T?span(t,.12,.38):span(t,.16,.46)));
+  const fade=1-span(t,.02,.2);o($('g',f),fade);o($('figcaption',f),fade);
+},
+/* the opening frame and the wine around it share the strings' canvas */
+line(c){const[a,...z]=this.g;c.moveTo(...a);for(const v of z)c.lineTo(...v)},
+ink(c){const{t,g,u}=this;if(still||!(t>0&&t<1))return;const[tl,bl,br,tr]=g,mid=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2];
+  c.globalAlpha=1-span(t,.6,.95);c.strokeStyle='#ff8fa3';c.lineWidth=2.2*u;c.beginPath();this.line(c);c.stroke();c.fillStyle='#ffb43f';
+  for(const v of[tl,mid(tl,bl),bl,tr,mid(tr,br),br]){c.beginPath();c.arc(...v,7*u,0,7);c.fill()}c.globalAlpha=1},
+fill(c){const{t,W,H}=this;if(!(t>0&&t<1))return;c.globalCompositeOperation='destination-over';c.fillStyle='#3a081e';c.beginPath();c.rect(0,0,W,H);this.line(c);c.closePath();c.fill('evenodd');c.globalCompositeOperation='source-over'}
+};
+hero.pre=dt=>{if(still)return false;if(hero.first)door.first=true;return door.frame(dt)};
 
 /* Static pitch tracks under example words, and the lion demo */
 class Track{
@@ -576,7 +643,7 @@ if(!still&&!(navigator.connection&&navigator.connection.saveData)){
   const play=b=>{const k=(b.dataset.loop==='hero'?innerWidth/innerHeight<=.7:tall())?'t':'w';if(b.k!==k){b.v&&b.v.remove();b.classList.remove('on');b.k=k;const v=b.v=D.createElement('video'),src=x=>`/media/${b.dataset.loop}-${k}${x}.mp4`;
     v.muted=v.loop=v.playsInline=true;v.setAttribute('muted','');v.setAttribute('playsinline','');v.setAttribute('aria-hidden','true');v.tabIndex=-1;
     v.addEventListener('playing',()=>b.classList.add('on'),{once:true});v.addEventListener('error',()=>{if(av1&&!v.dataset.old){v.dataset.old=1;v.src=src('');v.play().catch(()=>{})}});
-    v.src=src(av1?'-av1':'');$('picture',b).after(v)}b.v.play().catch(()=>{})};
+    v.src=src(av1?'-av1':'');v.preload='auto';$('picture',b).after(v)}if(b.run!==false)b.v.play().catch(()=>{})};
   const start=()=>{for(const b of $$('.bg')){let on=false;new IntersectionObserver(([e])=>{on=e.isIntersecting;if(on)play(b);else b.v&&b.v.pause()},{rootMargin:b.dataset.loop==='talk'?'50% 0px':'0px'}).observe(b);addEventListener('resize',()=>{if(on)play(b)},{passive:true})}};
   D.readyState==='complete'?start():addEventListener('load',start);
 }
@@ -586,12 +653,12 @@ if(!still&&!(navigator.connection&&navigator.connection.saveData)){
 
 
 /* Only what is on screen does any work */
-const all=[...strands,...(window.scenes||[])];
+const all=strands;
 const near=new IntersectionObserver(es=>{for(const e of es){const s=all.find(s=>s.el===e.target);if(e.isIntersecting){live.add(s);kick()}else{live.delete(s);s.first=true;s.free&&s.free()}}},{rootMargin:'12% 0px'});
 const seen=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('seen');seen.unobserve(e.target)}}),{threshold:.35});
-const measure=()=>{all.forEach(s=>s.measure());tracks.forEach(t=>t.draw());lion.draw();vot.draw();kick()};
+const measure=()=>{all.forEach(s=>s.measure());still||door.measure();tracks.forEach(t=>t.draw());lion.draw();vot.draw();kick()};
 let W0=innerWidth,H0=innerHeight,bodyH=0;
-const go=()=>{lion.start();measure();if(still)strands.forEach(s=>{s.p=1;s.draw()});all.forEach(s=>near.observe(s.el));$$('.fig,.vowels').forEach(f=>seen.observe(f));bodyH=D.body.offsetHeight;
+const go=()=>{lion.start();measure();if(still)strands.forEach(s=>{s.p=1;s.draw()});all.forEach(s=>near.observe(s.el));$$('.fig').forEach(f=>seen.observe(f));bodyH=D.body.offsetHeight;
   new ResizeObserver(()=>{const h=D.body.offsetHeight;if(innerWidth!==W0||Math.abs(h-bodyH)>2||(Math.abs(innerHeight-H0)>140)){W0=innerWidth;H0=innerHeight;bodyH=h;measure();if(still)strands.forEach(s=>{s.p=1;s.draw()})}}).observe(D.body)};
 Promise.race([D.fonts?D.fonts.load('400 40px Next'):0,new Promise(r=>setTimeout(r,1200))]).then(go,go);
 D.fonts&&D.fonts.ready.then(()=>bodyH&&measure());
